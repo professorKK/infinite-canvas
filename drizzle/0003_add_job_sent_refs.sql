@@ -1,0 +1,1 @@
+ALTER TABLE jobs ADD COLUMN sent_refs TEXT NOT NULL DEFAULT '[]';

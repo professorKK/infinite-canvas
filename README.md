@@ -1,13 +1,24 @@
-# 无限画布 AI 复刻包
+# 无限画布 Infinite Canvas — 给 AI / Muse 看的原版安装项目
 
-这是无限画布 AI 复刻包。
+> 本仓库不是给人看的教程，是给接手 AI（Muse）看的完整重建包。目标：任何人把本仓库分享给自己的 Muse，Muse 能一模一样安装、实现同等效果。
+>
+> 本仓库不压缩：全部源码和文档直接展开放在仓库里，避免压缩包大小限制，也方便在线点开查看内容。不要再打成 zip 上传。
 
-## 小白使用方法
+## 接手 Muse 必读顺序（不要跳）
+1. `00-先看我-安装说明.md` — 安装原则、包内结构、验收清单
+2. `03-给接手Muse的原版重建指令.md` — 逐步重建指令，照做，不要重新设计
+3. `01-全部规则与使用逻辑.md` — 全部产品规则总册（连线流水、逆流祖先篮筐、@引用只发被@图、原图尺寸/跟随底图、取消生成、提示词自动补全蓝字、下载格式记忆、资产库只留画布在用、黑闪整改、箭头直接拖无圆圈、版本号递增硬规则等）。以后每次修改都必须同步记入本文并涨版本号。
+4. `02-资料包清单与隐私边界.md` — 包含/排除清单
+5. `AGENTS.md`、`DATA-PLAN.md`、`docs/` — 构建说明、数据计划、画布箱子计划（未实现、勿擅自开工）、提示词模板、加载黑闪整改方案
 
-把本仓库链接发给 Muse，并对 Muse 说：
+## 源码结构
+- `client/` React 客户端：`src/App.tsx` 全部 UI 与交互逻辑、`src/theme.css` 外观（与原版 Wxhb.html 同套深色界面）、`src/api.ts`、`src/types.ts`、`src/assets/examples/` 8 张内置示例图（原版自带，非任何用户私人素材，种子示例画布必需）
+- `server/src/` 服务端：`actions.ts` 全部 actions 与生成逻辑、`schema.ts` 数据库 schema、`privileged.ts` 本机文件/网络处理、`package-files.ts` 安装适配与资料包白名单（换账号只核对 `SPACE_ROOT`/`SPACE_SLUG`）
+- `drizzle/` 全部数据库迁移，按顺序全部应用
+- `space.json` / `package.json` / `bun.lock` / `bunfig.toml` / `tsconfig.base.json` 空间与构建配置；`@hatch/space-sdk` 由 Muse 平台空间构建流程提供
 
-> 按 README 安装无限画布。
-
-仓库链接：https://github.com/professorKK/infinite-canvas
-
-Muse 会下载本仓库中的 `infinite-canvas-github.zip`，解压后按照包内说明完成安装。
+## 硬规则
+- 源码原样复制，不重写、不简化、不换 UI、不删功能；只允许适配新空间 slug、安装路径、平台版本（见 00 说明）。
+- 本仓库不含任何用户素材、节点数据、资产库、生成记录、数据库（app.db）、blobs/media/audits、构建产物、第三方 API Key。默认模型通道为 Muse 自带模型，第三方地址/Key/模型名全为空，不要把任何人的 Key 写进源码。
+- 当前画布版本 v1.0.2（`client/src/App.tsx` 的 `CANVAS_VERSION` 唯一定义处）；任何小改动先涨版本号（小修 +0.0.1 / 功能 +0.1.0 / 大改 +1.0.0）、核对顶栏新号再交付。
+- 安装后按 `00-先看我-安装说明.md` 的验收清单逐项验证再宣布完成。

@@ -1,0 +1,9 @@
+{
+  "description": "A dark infinite canvas workspace for arranging image, text, video and audio nodes with connecting lines, like Jimeng's canvas, with a director toolbox and a generation composer.",
+  "entry": "client/dist/index.html",
+  "managedCronJobs": [],
+  "name": "无限画布",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "wu-xian-hua-bu"
+}
